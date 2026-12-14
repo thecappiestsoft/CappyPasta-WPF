@@ -1,5 +1,7 @@
 # KapiPasta - WPF 🦫🪟
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [KapiPasta – WPF na CappySoft.pl](https://cappysoft.pl/2026/11/29/kapipasta-wpf/)
+
 Aplikacja do nauki **aplikacji okienkowych WPF i C#** z grywalizacją i kapibarą Kapi. Bliźniacza część serii po **KapiPasta - C#** – ta sama kapibara, system XP, odznak, etapów nauki i panelu nauczyciela, ale **wszystkie przykłady i zadania to okna WPF (XAML + code-behind)**, bez aplikacji konsolowych.
 
 Wygląda jak IDE – do wyboru **Visual Studio** albo **Visual Studio Code** (jasny/ciemny motyw przełączany samymi ikonami) – i ma 11 działów, 35 lekcji i 448 zadań (w każdym dziale ok. 15 zadań dla Odkrywcy, 15 dla Praktyka i 10+ dla Mistrza) (PL + EN, przełącznik PL | EN). Okna uruchamiają się naprawdę, w przeglądarce, w symulatorze **KapiWPF**, a projektant okien **CappyCoder WPF** (CappyCoder WPF) pozwala przeciągać kontrolki z przybornika.
