@@ -66,6 +66,20 @@ const KNOWN = new Set(['List', 'Dictionary', 'Queue', 'Stack', 'HashSet', 'Sorte
 class BObj { constructor(kind, o) { this.kind = kind; Object.assign(this, o); this.id = ++BObj.n; } }
 BObj.n = 0;
 CS.BObj = BObj;
+// DateTime: czas „ścienny” zapisany jako UTC – bez stref i zmian czasu (DST), więc wyniki są takie same na każdym komputerze
+const UTC = (y, mo, d, h, mi, s, ms) => new Date(Date.UTC(y, mo, d, h || 0, mi || 0, s || 0, ms || 0));
+const nowWall = () => { const n = new Date(); return UTC(n.getFullYear(), n.getMonth(), n.getDate(), n.getHours(), n.getMinutes(), n.getSeconds(), n.getMilliseconds()); };
+const dim = (y, m) => new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+const addMonths = (d, k) => { const y = d.getUTCFullYear(), m = d.getUTCMonth() + k; const ny = y + Math.floor(m / 12), nm = ((m % 12) + 12) % 12; return UTC(ny, nm, Math.min(d.getUTCDate(), dim(ny, nm)), d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds(), d.getUTCMilliseconds()); };
+function parseDate(s, it, nd) {
+  s = String(s).trim(); let m;
+  if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?$/))) return UTC(+m[1], m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0));
+  if ((m = s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})(?: (\d{1,2}):(\d{2})(?::(\d{2}))?)?$/))) return UTC(+m[3], m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0));
+  if ((m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?: (\d{1,2}):(\d{2})(?::(\d{2}))?)?$/))) return UTC(+m[3], m[1] - 1, +m[2], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0));
+  return null;
+}
+const validYMD = (y, mo, d) => y >= 1 && y <= 9999 && mo >= 1 && mo <= 12 && d >= 1 && d <= dim(y, mo - 1);
+CS.dateHelpers = { UTC, nowWall, dim, addMonths, parseDate };
 
 P.nativeClass = function (n) { if (EXC[n]) return EXC[n]; if (n === 'object' || n === 'Object') return OBJECT_CLS; if (this.host && this.host.nativeClass) return this.host.nativeClass(n); return null; };
 P.knownType = function (n) { return KNOWN.has(n) || !!EXC[n] || !!(this.host && this.host.knownType && this.host.knownType(n)); };
@@ -216,7 +230,7 @@ P.getBuiltinStatic = function (tn, n, nd, fr, soft) {
       if (n === 'KeyAvailable') return false; if (n === 'Title') return this.title || 'KapiPasta'; if (n === 'CursorLeft' || n === 'CursorTop') return I(0);
       break;
     case 'Environment': if (n === 'NewLine') return '\n'; if (n === 'TickCount' || n === 'TickCount64') return I(Date.now() % 2147483647); if (n === 'UserName') return 'kapi'; if (n === 'MachineName') return 'KAPIPASTA'; if (n === 'ProcessorCount') return I(4); if (n === 'Version') return '8.0.0'; break;
-    case 'DateTime': if (n === 'Now' || n === 'UtcNow') return new BObj('DateTime', { d: new Date() }); if (n === 'Today') { const d = new Date(); d.setHours(0, 0, 0, 0); return new BObj('DateTime', { d }); } if (n === 'MinValue') return new BObj('DateTime', { d: new Date(1, 0, 1) }); break;
+    case 'DateTime': if (n === 'Now' || n === 'UtcNow') return new BObj('DateTime', { d: nowWall() }); if (n === 'Today') { const d = nowWall(); d.setUTCHours(0, 0, 0, 0); return new BObj('DateTime', { d }); } if (n === 'MinValue') { const d = UTC(2000, 0, 1); d.setUTCFullYear(1); return new BObj('DateTime', { d }); } if (n === 'MaxValue') return new BObj('DateTime', { d: UTC(9999, 11, 31, 23, 59, 59, 999) }); break;
     case 'Random': if (n === 'Shared') return new BObj('Random', { rnd: Math.random }); break;
     case 'TimeSpan': if (n === 'Zero') return new BObj('TimeSpan', { ms: 0 }); break;
   }
@@ -239,7 +253,7 @@ P.builtinStaticRef = function (tn, n, nd, fr) {
 P.callStatic = function (tn, n, args, nd, fr, soft, targs) {
   const a = this.deref(args);
   const A = k => a[k];
-  if (this.host && this.host.callStatic) { const r = this.host.callStatic(tn, n, args, nd, this); if (r !== NOPE) return r; }
+  if (this.host && this.host.callStatic) { const r = this.host.callStatic(tn, n, args, nd, this, targs, fr); if (r !== NOPE) return r; }
   switch (tn) {
     case 'Console': switch (n) {
       case 'WriteLine': this.write(this.writeArgs(args, nd) + '\n'); return;
@@ -270,6 +284,11 @@ P.callStatic = function (tn, n, args, nd, fr, soft, targs) {
           this.chk(a, 1, 3, n, nd); const v = A(0); let d = 0, mode = 0;
           if (a.length >= 2) { if (A(1) instanceof EnumVal) mode = A(1).v; else d = num(A(1)); }
           if (a.length === 3) mode = A(2).v;
+          if (v.t !== 'decimal' && (mode === 0 || mode === 1)) { // double: dokładnie jak .NET (value * 10^d, zaokrąglenie, / 10^d) – Math.Round(2.675, 2) == 2.67
+            const m = 10 ** d, y = num(v) * m; if (!Number.isFinite(y)) return mk('double', num(v));
+            const f = Math.floor(Math.abs(y)), fr = Math.abs(y) - f; let q = fr > 0.5 ? f + 1 : fr < 0.5 ? f : (mode === 1 ? f + 1 : (f % 2 === 0 ? f : f + 1));
+            return mk('double', Math.sign(y) * q / m);
+          }
           const r = mode === 1 ? awayRound(num(v), d) : mode === 2 ? Math.trunc(num(v) * 10 ** d) / 10 ** d : mode === 3 ? Math.floor(num(v) * 10 ** d) / 10 ** d : mode === 4 ? Math.ceil(num(v) * 10 ** d) / 10 ** d : bankers(num(v), d);
           if (v.t === 'decimal') return mk('decimal', r, false, Math.min(v.s || 0, d)); return mk('double', r);
         }
@@ -387,7 +406,14 @@ P.callStatic = function (tn, n, args, nd, fr, soft, targs) {
       if (n === 'Empty') return this.mkList([], targs ? targs[0] : { n: 'object' }, 'IEnumerable');
       break;
     case 'object': case 'Object': if (n === 'ReferenceEquals') return A(0) === A(1); if (n === 'Equals') return this.eq2(A(0), A(1)); break;
-    case 'DateTime': if (n === 'Parse') return new BObj('DateTime', { d: new Date(A(0)) }); break;
+    case 'DateTime': {
+      if (n === 'Parse') { const d = A(0) === null ? this.throwEx('ArgumentNullException', "Value cannot be null. (Parameter 's')", nd) : parseDate(A(0)); if (!d) this.throwEx('FormatException', `String '${A(0)}' was not recognized as a valid DateTime.`, nd); return new BObj('DateTime', { d }); }
+      if (n === 'TryParse') { const d = A(0) === null ? null : parseDate(A(0)); if (args[1] instanceof Ref) args[1].set(d ? new BObj('DateTime', { d }) : new BObj('DateTime', { d: (() => { const x = UTC(2000, 0, 1); x.setUTCFullYear(1); return x; })() })); return !!d; }
+      if (n === 'IsLeapYear') { const y = num(A(0)); return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }
+      if (n === 'DaysInMonth') { const y = num(A(0)), m = num(A(1)); if (m < 1 || m > 12) this.throwEx('ArgumentOutOfRangeException', 'Month must be between one and twelve. (Parameter \'month\')', nd); return I(dim(y, m - 1)); }
+      if (n === 'Compare') return I(Math.sign(A(0).d - A(1).d));
+      break;
+    }
   }
   if (soft) return NOPE;
   if (this.classes.has(tn)) {
@@ -447,7 +473,7 @@ P.newBuiltin = function (t, args, nd, fr) {
     case 'StringBuilder': return new BObj('StringBuilder', { s: a.length && S(a[0]) ? a[0] : '' });
     case 'StreamWriter': { const path = a[0]; const append = a[1] === true; if (!append) this.files[path] = ''; else this.files[path] = this.files[path] || ''; const w = new BObj('StreamWriter', { path, open: true }); w.__dispose = () => { w.open = false; }; return w; }
     case 'StreamReader': { const path = a[0]; if (!(path in this.files)) this.throwEx('FileNotFoundException', `Could not find file '${path}'.`, nd); const txt = this.files[path]; const r = new BObj('StreamReader', { txt, pos: 0 }); r.__dispose = () => { }; return r; }
-    case 'DateTime': { const [y, mo, d, h, mi, s] = a.map(x => num(x)); return new BObj('DateTime', { d: new Date(y, (mo || 1) - 1, d || 1, h || 0, mi || 0, s || 0) }); }
+    case 'DateTime': { if (!a.length) { const z = UTC(2000, 0, 1); z.setUTCFullYear(1); return new BObj('DateTime', { d: z }); } const [y, mo, d, h, mi, s] = a.map(x => num(x)); if (!validYMD(y, mo || 1, d || 1) || (h || 0) > 23 || (mi || 0) > 59 || (s || 0) > 59) this.throwEx('ArgumentOutOfRangeException', 'Year, Month, and Day parameters describe an un-representable DateTime.', nd); const x = UTC(y, (mo || 1) - 1, d || 1, h, mi, s); if (y < 100) x.setUTCFullYear(y); return new BObj('DateTime', { d: x }); }
     case 'TimeSpan': { const v = a.map(x => num(x)); const ms = v.length === 3 ? ((v[0] * 60 + v[1]) * 60 + v[2]) * 1000 : v.length === 1 ? v[0] / 10000 : 0; return new BObj('TimeSpan', { ms }); }
     case 'string': if (a.length === 2 && a[0] instanceof N) return String.fromCharCode(a[0].v).repeat(Math.max(0, num(a[1]))); if (a.length === 1 && a[0] instanceof Arr) return a[0].a.map(x => String.fromCharCode(x.v)).join(''); break;
     case 'Tuple': return new CS.Tup(a);
@@ -476,7 +502,7 @@ P.getBuiltinMember = function (o, n, nd, fr) {
     switch (o.kind) {
       case 'StringBuilder': if (n === 'Length') return I(o.s.length); break;
       case 'StreamReader': if (n === 'EndOfStream') return o.pos >= o.txt.length; break;
-      case 'DateTime': { const d = o.d; const m = { Year: d.getFullYear(), Month: d.getMonth() + 1, Day: d.getDate(), Hour: d.getHours(), Minute: d.getMinutes(), Second: d.getSeconds(), Millisecond: d.getMilliseconds(), DayOfYear: Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5) }; if (n in m) return I(m[n]); if (n === 'DayOfWeek') return new EnumVal(BENUMS.DayOfWeek, d.getDay()); if (n === 'Date') { const x = new Date(d); x.setHours(0, 0, 0, 0); return new BObj('DateTime', { d: x }); } if (n === 'Ticks') return mk('long', BigInt(d.getTime()) * 10000n + 621355968000000000n); break; }
+      case 'DateTime': { const d = o.d; const m = { Year: d.getUTCFullYear(), Month: d.getUTCMonth() + 1, Day: d.getUTCDate(), Hour: d.getUTCHours(), Minute: d.getUTCMinutes(), Second: d.getUTCSeconds(), Millisecond: d.getUTCMilliseconds(), DayOfYear: Math.round((Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - Date.UTC(d.getUTCFullYear(), 0, 0)) / 864e5) }; if (n in m) return I(m[n]); if (n === 'DayOfWeek') return new EnumVal(BENUMS.DayOfWeek, d.getUTCDay()); if (n === 'Date') { const x = new Date(d); x.setUTCHours(0, 0, 0, 0); return new BObj('DateTime', { d: x }); } if (n === 'TimeOfDay') return new BObj('TimeSpan', { ms: d.getTime() - Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) + (d.getUTCFullYear() < 100 ? 0 : 0) }); if (n === 'Ticks') return mk('long', BigInt(d.getTime()) * 10000n + 621355968000000000n); break; }
       case 'TimeSpan': { const ms = o.ms; const m = { TotalMilliseconds: ms, TotalSeconds: ms / 1000, TotalMinutes: ms / 60000, TotalHours: ms / 3600000, TotalDays: ms / 864e5 }; if (n in m) return mk('double', m[n]); const k = { Milliseconds: Math.trunc(ms % 1000), Seconds: Math.trunc(ms / 1000) % 60, Minutes: Math.trunc(ms / 60000) % 60, Hours: Math.trunc(ms / 3600000) % 24, Days: Math.trunc(ms / 864e5) }; if (n in k) return I(k[n]); break; }
       case 'ConsoleKeyInfo': if (n === 'KeyChar') return mk('char', o.ch); if (n === 'Key') return new EnumVal(BENUMS.ConsoleKey, 13); break;
       case 'Random': break;
@@ -648,13 +674,17 @@ P.bobjCall = function (o, n, a, nd, raw) {
       if (n === 'ToString' || n === 'ToShortDateString' || n === 'ToLongTimeString' || n === 'ToShortTimeString') {
         let f = A(0) || (n === 'ToShortDateString' ? 'MM/dd/yyyy' : n === 'ToShortTimeString' ? 'HH:mm' : n === 'ToLongTimeString' ? 'HH:mm:ss' : 'MM/dd/yyyy HH:mm:ss');
         if (f === 'd') f = 'MM/dd/yyyy'; if (f === 't') f = 'HH:mm'; if (f === 'T') f = 'HH:mm:ss';
-        return f.replace(/yyyy|MM|dd|HH|mm|ss|yy|M|d|H|m|s|dddd|MMMM/g, t => ({ yyyy: d.getFullYear(), yy: String(d.getFullYear()).slice(2), MM: p2(d.getMonth() + 1), M: d.getMonth() + 1, dd: p2(d.getDate()), d: d.getDate(), HH: p2(d.getHours()), H: d.getHours(), mm: p2(d.getMinutes()), m: d.getMinutes(), ss: p2(d.getSeconds()), s: d.getSeconds() }[t]));
+        const DN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        return f.replace(/yyyy|dddd|MMMM|MM|dd|HH|mm|ss|yy|M|d|H|m|s/g, t => ({ yyyy: String(d.getUTCFullYear()).padStart(4, '0'), yy: p2(d.getUTCFullYear() % 100), MM: p2(d.getUTCMonth() + 1), M: d.getUTCMonth() + 1, dd: p2(d.getUTCDate()), d: d.getUTCDate(), HH: p2(d.getUTCHours()), H: d.getUTCHours(), mm: p2(d.getUTCMinutes()), m: d.getUTCMinutes(), ss: p2(d.getUTCSeconds()), s: d.getUTCSeconds(), dddd: DN[d.getUTCDay()], MMMM: MN[d.getUTCMonth()] }[t]));
       }
       const add = { AddDays: 864e5, AddHours: 36e5, AddMinutes: 6e4, AddSeconds: 1e3, AddMilliseconds: 1 }[n];
       if (add) return new BObj('DateTime', { d: new Date(d.getTime() + num(A(0)) * add) });
-      if (n === 'AddMonths') { const x = new Date(d); x.setMonth(x.getMonth() + num(A(0))); return new BObj('DateTime', { d: x }); }
-      if (n === 'AddYears') { const x = new Date(d); x.setFullYear(x.getFullYear() + num(A(0))); return new BObj('DateTime', { d: x }); }
-      if (n === 'Subtract') return new BObj('TimeSpan', { ms: d - A(0).d });
+      if (n === 'AddMonths') return new BObj('DateTime', { d: addMonths(d, num(A(0))) });
+      if (n === 'AddYears') return new BObj('DateTime', { d: addMonths(d, 12 * num(A(0))) });
+      if (n === 'Subtract') return A(0) instanceof BObj && A(0).kind === 'TimeSpan' ? new BObj('DateTime', { d: new Date(d.getTime() - A(0).ms) }) : new BObj('TimeSpan', { ms: d - A(0).d });
+      if (n === 'Add') return new BObj('DateTime', { d: new Date(d.getTime() + A(0).ms) });
+      if (n === 'CompareTo') return I(Math.sign(d - A(0).d));
+      if (n === 'Equals') return A(0) instanceof BObj && A(0).kind === 'DateTime' && +d === +A(0).d;
       break;
     }
     case 'TimeSpan': if (n === 'ToString') { const ms = o.ms; const p2 = x => String(Math.trunc(x)).padStart(2, '0'); return `${p2(ms / 3600000)}:${p2(ms / 60000 % 60)}:${p2(ms / 1000 % 60)}`; } break;

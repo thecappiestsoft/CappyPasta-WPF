@@ -90,6 +90,8 @@ Każda scena przyjmuje `cap` (podpis). Pozostałe pola zależą od typu – najl
 
 ## Interpreter KapiSharp – zakres
 
+Silniki pochodzą ze wspólnego modułu **KapiCode**; wersję i skróty plików zapisuje `kapicode.json`. Poprawki wprowadzaj w KapiCode, a tu podmień kopię: `node tools/podmien.js <folder tej aplikacji>` (uruchamiane w folderze KapiCode).
+
 Obsługuje podzbiór C# 12 potrzebny w kursie: top-level statements i klasyczny `Main`, typy proste (w tym `long`, `decimal`, `char`, `byte`, nullable), `var`, interpolację z formatami (`F2`, `N2`, `X2`, wyrównanie), wszystkie operatory, `if/switch` (także wyrażenia `switch` i wzorce), pętle, tablice (1D, 2D, poszarpane), metody (przeciążanie, `ref/out/params`, parametry domyślne, funkcje lokalne, lambdy), klasy, konstruktory, właściwości, `static`, dziedziczenie, `virtual/override/new`, `abstract`, interfejsy, `enum`, `struct`, wyjątki (własne też), `List/Dictionary/Queue/Stack/HashSet`, LINQ, `StringBuilder`, `File`, `StreamReader/Writer` (pliki wirtualne), `Random`, `DateTime`.
 
 Błędy wyglądają jak w Visual Studio (`CS0103`, `CS0029`, `CS0266`, `CS1002`, `CS0161`…), a wyjątki mają komunikaty .NET. Pętle nieskończone przerywa limit kroków, zbyt głęboka rekurencja kończy się `StackOverflowException`.

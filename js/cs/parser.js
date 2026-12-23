@@ -8,15 +8,15 @@ const ALIAS = { Int32: 'int', Int64: 'long', Int16: 'short', Byte: 'byte', SByte
 CS.ALIAS = ALIAS;
 const ASSIGN_OPS = new Set(['=', '+=', '-=', '*=', '/=', '%=', '&=', '|=', '^=', '<<=', '>>=', '??=']);
 
-function makeParser(T) {
-  let i = 0;
+function makeParser(T, PO) {
+  let i = 0; const JAVA = !!(PO && PO.java);
   const pk = (k = 0) => T[Math.min(i + k, T.length - 1)];
   const nx = () => T[i++];
   const is = (v, k = 0) => { const t = pk(k); return (t.t === 'op' || t.t === 'kw') && t.v === v; };
   const isId = (k = 0, v) => { const t = pk(k); return t.t === 'id' && (v === undefined || t.v === v); };
   const prev = () => T[Math.max(0, i - 1)];
-  const fail = (code, msg, t = pk()) => { throw new CsError(code, msg, t.line, t.col); };
-  const expectedAfterPrev = (code, msg) => { const p = prev(); throw new CsError(code, msg, p.eline, p.ecol); };
+  const fail = (code, msg, t = pk()) => { throw new CsError(code, msg, t.line, t.col, t.file); };
+  const expectedAfterPrev = (code, msg) => { const p = prev(); throw new CsError(code, msg, p.eline, p.ecol, p.file); };
   function eat(v) {
     if (is(v)) return nx();
     const t = pk();
@@ -35,13 +35,13 @@ function makeParser(T) {
     if (t.t === 'kw') fail('CS1041', `Identifier expected; '${t.v}' is a keyword`);
     fail('CS1001', 'Identifier expected');
   }
-  const node = (k, t, o) => Object.assign({ k, line: t.line, col: t.col }, o);
+  const node = (k, t, o) => Object.assign({ k, line: t.line, col: t.col, file: t.file }, o);
 
   /* ---------- types ---------- */
   function tryType() { const s = i; try { const t = type(true); if (t) return t; } catch (e) { if (!(e instanceof CsError)) throw e; } i = s; return null; }
   function type(soft) {
     const t = pk(); let ty;
-    if (t.t === 'kw' && PRIMS.has(t.v)) { i++; ty = { n: t.v }; }
+    if (t.t === 'kw' && PRIMS.has(t.v)) { i++; ty = { n: t.v }; if (t.jname) ty.jn = t.jname; }
     else if (t.t === 'id') {
       i++; let name = t.v;
       if (name === 'global' && is('::')) { i++; name = ident(); }
@@ -57,7 +57,7 @@ function makeParser(T) {
         if (is('.') && isId(1)) { i++; const p = ident(); if (['System', 'Collections', 'Generic', 'IO', 'Linq', 'Text', 'Windows', 'Controls', 'Media', 'Threading', 'Shapes', 'Input', 'Data', 'Globalization', 'Animation', 'Media3D', 'Navigation', 'Documents', 'ObjectModel', 'Diagnostics', 'Tasks'].includes(name)) { name = p; args = undefined; continue; } name = name + '.' + p; args = undefined; continue; }
         break;
       }
-      ty = { n: ALIAS[name] || name }; if (args) ty.a = args;
+      ty = { n: ALIAS[name] || name }; if (args) ty.a = args; if (t.jname) ty.jn = t.jname;
     } else { if (soft) return null; fail('CS1031', 'Type expected'); }
     if (is('?') && !(soft && startsExprAfterQ())) { i++; ty = { n: '?', el: ty }; }
     while (is('[') && (is(']', 1) || is(',', 1))) {
@@ -71,23 +71,24 @@ function makeParser(T) {
   /* ---------- compilation unit ---------- */
   function unit() {
     const U = { usings: [], statics: [], types: [], top: [], line: 1 };
-    let sawType = false;
+    let sawType = false, fileNs = null;
     while (pk().t !== 'eof') {
       if (is('using') && !is('(', 1) && !(isId(1, 'var')) && !isUsingDecl()) {
-        i++; if (opt('static')) { const t = type(); U.statics.push(t.n); } else { if (isId() && is('=', 1)) { i += 2; type(); } else type(); }
+        i++; if (opt('static')) { const t = type(); U.statics.push(t.n); } else { if (isId() && is('=', 1)) { i += 2; type(); } else { const ut = pk(); U.usings.push({ n: type().n, line: ut.line, col: ut.col }); } }
         eat(';'); continue;
       }
       if (is('namespace')) {
-        i++; type();
-        if (opt(';')) continue;
-        eat('{'); while (!is('}') && pk().t !== 'eof') { if (is('using')) { i++; type(); eat(';'); continue; } const td = typeDecl(); if (!td) fail('CS1022', 'Type or namespace definition, or end-of-file expected'); U.types.push(td); } eat('}'); sawType = true; continue;
+        i++; const nsT = type();
+        if (opt(';')) { fileNs = nsT.n; U.nss = U.nss || []; U.nss.push(nsT.n); continue; }
+        U.nss = U.nss || []; U.nss.push(nsT.n);
+        eat('{'); while (!is('}') && pk().t !== 'eof') { if (is('using')) { i++; const ut = pk(); U.usings.push({ n: type().n, line: ut.line, col: ut.col }); eat(';'); continue; } const td = typeDecl(); if (!td) fail('CS1022', 'Type or namespace definition, or end-of-file expected'); td.ns = nsT.n; U.types.push(td); } eat('}'); sawType = true; continue;
       }
       const td = typeDecl();
-      if (td) { U.types.push(td); sawType = true; continue; }
+      if (td) { if (fileNs) td.ns = fileNs; U.types.push(td); sawType = true; continue; }
       if (is('}')) fail('CS1022', 'Type or namespace definition, or end-of-file expected');
       const t0 = pk();
       const st = statement();
-      if (sawType) throw new CsError('CS8803', 'Top-level statements must precede namespace and type declarations.', t0.line, t0.col);
+      if (sawType) throw new CsError('CS8803', 'Top-level statements must precede namespace and type declarations.', t0.line, t0.col, t0.file);
       U.top.push(st);
     }
     return U;
@@ -98,13 +99,13 @@ function makeParser(T) {
 
   function typeDecl(inClass) {
     const s = i; const t0 = pk();
-    while (is('[')) { let d = 0; do { if (is('[')) d++; if (is(']')) d--; i++; } while (d > 0); } // attributes
+    const at = attrs(); // attributes
     const m = mods();
     if (is('class') || is('struct') || is('interface') || is('enum') || isId(0, 'record')) {
       let kind = nx().v; if (kind === 'record') { kind = opt('struct') ? 'struct' : (opt('class'), 'class'); }
       const nameTok = pk(); const name = ident();
       if (is('<')) { i++; while (!is('>')) i++; i++; }
-      const D = node('Type', nameTok, { kind, name, mods: m, access: access(m, 'internal'), bases: [], members: [] });
+      const D = node('Type', nameTok, { kind, name, mods: m, access: access(m, 'internal'), bases: [], members: [], attrs: at });
       if (kind === 'enum') {
         if (opt(':')) type();
         eat('{'); D.values = [];
@@ -133,12 +134,34 @@ function makeParser(T) {
     } while (opt(','));
     eat(')'); return ps;
   }
+  // [Attr], [Attr(1, "a", typeof(X), Named = 2)], [A, B] – zapisywane jako { name, args: [wyrażenia], named: { Nazwa: wyrażenie }, line }
+  function attrs() {
+    const out = [];
+    while (is('[') && !(is(']', 1))) {
+      const t = pk(); i++;
+      if ((isId() || pk().t === 'kw') && is(':', 1)) i += 2; // [assembly: ...], [return: ...]
+      do {
+        const nt = pk(); let name = ident(); while (opt('.')) name = ident();
+        if (name.endsWith('Attribute') && name.length > 9) name = name.slice(0, -9);
+        const A = { name, args: [], named: {}, line: nt.line, col: nt.col, file: nt.file };
+        if (opt('(')) { if (!is(')')) do { if (isId() && is('=', 1)) { const k = ident(); i++; A.named[k] = expr(); } else if (isId() && is(':', 1)) { const k = ident(); i++; A.named[k] = expr(); } else A.args.push(expr()); } while (opt(',')); eat(')'); }
+        out.push(A);
+      } while (opt(','));
+      eat(']');
+    }
+    return out;
+  }
   function member(D) {
+    const at = attrs(); const n0 = D.members.length;
+    member0(D);
+    if (at.length && D.members.length > n0) D.members[D.members.length - 1].attrs = at;
+  }
+  function member0(D) {
     const nested = typeDecl(true);
     if (nested) { D.members.push({ k: 'Nested', decl: nested }); return; }
     while (is('[')) { let d = 0; do { if (is('[')) d++; if (is(']')) d--; i++; } while (d > 0); }
-    const t0 = pk(); const m = mods(); const acc = access(m, D.kind === 'interface' ? 'public' : 'private');
-    const base = { mods: m, access: acc, isStatic: m.has('static') || m.has('const'), line: t0.line, col: t0.col };
+    const t0 = pk(); const m = mods(); const acc = access(m, D.kind === 'interface' ? 'public' : (JAVA ? 'internal' : 'private'));
+    const base = { mods: m, access: acc, isStatic: m.has('static') || m.has('const'), line: t0.line, col: t0.col, file: t0.file };
     // destructor
     if (is('~')) { i++; ident(); eat('('); eat(')'); const body = block(); D.members.push(Object.assign({ k: 'Dtor', body }, base)); return; }
     // constructor
@@ -267,7 +290,7 @@ function makeParser(T) {
     const d = tryDecl();
     if (d) { eat(';'); return d; }
     const e = expr();
-    if (!['Assign', 'Call', 'PreInc', 'PostInc', 'New', 'Await', 'Throw'].includes(e.k)) {
+    if (!(PO && PO.cpp) && !['Assign', 'Call', 'PreInc', 'PostInc', 'New', 'Await', 'Throw'].includes(e.k)) {
       if (is(';')) throw new CsError('CS0201', 'Only assignment, call, increment, decrement, await, and new object expressions can be used as a statement', e.line, e.col);
     }
     eat(';');
@@ -331,7 +354,7 @@ function makeParser(T) {
     if (pk().t === 'op' && ASSIGN_OPS.has(pk().v)) {
       let op = nx().v;
       if (op === '>' ) op = '>';
-      if (!['Name', 'Member', 'Index', 'This'].includes(l.k)) throw new CsError('CS0131', 'The left-hand side of an assignment must be a variable, property or indexer', l.line, l.col);
+      if (!['Name', 'Member', 'Index', 'This'].includes(l.k) && !(PO && PO.cpp && l.k === 'Call')) throw new CsError('CS0131', 'The left-hand side of an assignment must be a variable, property or indexer', l.line, l.col);
       const r = (op === '=' && is('{')) ? arrayInit() : assignment();
       return node('Assign', t, { op, l, r });
     }
@@ -533,6 +556,9 @@ function makeParser(T) {
         const init = arrayInit(); return node('NewArr', t, { el: extra.length ? wrapRanks(ty, extra) : ty, sizes: [], rank: r, init });
       }
       i++; const sizes = [expr()]; while (opt(',')) sizes.push(expr()); eat(']');
+      // Java: new int[2][3] – tablica tablic z podanymi rozmiarami
+      const jsizes = []; if (JAVA) while (is('[') && !is(']', 1)) { i++; jsizes.push(expr()); eat(']'); }
+      if (jsizes.length) { const extra = jsizes.map(() => 1); while (is('[')) { i++; eat(']'); extra.push(1); } return node('NewArr', t, { el: wrapRanks(ty, extra), sizes, rank: 1, init: null, jsizes }); }
       const extra = []; while (is('[')) { i++; let rr = 1; while (opt(',')) rr++; eat(']'); extra.push(rr); }
       const init = is('{') ? arrayInit() : null;
       return node('NewArr', t, { el: extra.length ? wrapRanks(ty, extra) : ty, sizes, rank: sizes.length, init });
@@ -548,7 +574,16 @@ function makeParser(T) {
     exprOnly() { const e = expr(); if (pk().t !== 'eof') fail('CS1003', `Syntax error, unexpected '${pk().v}'`); return e; }
   };
 }
-function parse(src) { return makeParser(CS.lex(src)).unit(); }
+function parse(src, file) {
+  let T; try { T = CS.lex(src); } catch (e) { if (e instanceof CsError && file) e.file = file; throw e; }
+  if (file) for (const t of T) t.file = file;
+  return makeParser(T).unit();
+}
+// parsowanie gotowych tokenów (np. po tłumaczeniu z Javy)
+parse.tokens = function (T, file, opts) {
+  if (file) for (const t of T) if (!t.file) t.file = file;
+  return makeParser(T, opts).unit();
+};
 parse.expr = function (code, lineOff, colOff) { return makeParser(CS.lex(code, lineOff, colOff)).exprOnly(); };
 CS.parse = parse;
 })(typeof window !== 'undefined' ? window : globalThis);
