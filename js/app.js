@@ -1,4 +1,4 @@
-/* ================= KapiPasta - WPF ================= */
+/* ================= CappyPasta - WPF ================= */
 const LS = 'wpfkapi-v1', LST = 'wpfkapi-teacher-v1';
 const DEF = { onboarded: false, name: '', cls: '', stage: 1, theme: 'architect', ide: 'vs', mode: null, lang: 'pl', sound: true, unlockAll: false, unlockedCh: [],
   xp: 0, done: {}, stars: {}, badges: {}, streak: { last: '', n: 0 }, today: { d: '', xp: 0 }, combo: 0, bestCombo: 0, codeRuns: 0, sbRuns: 0, drafts: {}, proofs: {}, time: {}, away: {}, appMs: 0, clip: {}, clipA: { c: 0, p: 0 }, rc: {}, rcA: 0, leaves: 0, leaveMs: 0, created: 0, lastSeen: 0 };
@@ -336,7 +336,7 @@ function codeBlock(code, o = {}) {
 }
 
 /* ===== running C# ===== */
-const BASEDIR = 'C:\\KapiPasta';
+const BASEDIR = 'C:\\CappyPasta';
 const Run = {
   exec(code, stdin = '', files = {}, echo) {
     S.codeRuns++; saveSoon();
@@ -351,7 +351,7 @@ function consoleText(r) {
 }
 function errHint(etype) { const hk = 'hint_' + etype; const h = tr(hk); return h !== hk ? `<div class="errhint"><i class="cpy"></i> ${h}</div>` : ''; }
 function runWin(title, r, o = {}) {
-  const proj = 'KapiPasta';
+  const proj = 'CappyPasta';
   if (r.loading) return S.ide === 'vs' ? `<div class="vsdc"><div class="vsdc-h"><span class="vsdc-i">C:\\</span> ${tr('debugConsole')}</div><pre>${tr('running')}</pre></div>` : `<div class="term"><div class="term-h"><span class="on">${tr('terminal')}</span><span>${tr('problems')}</span><span>${tr('output')}</span></div><pre><span class="cmd">PS ${BASEDIR}&gt; dotnet run</span>\n${tr('running')}</pre></div>`;
   if (r.kind === 'compile' || r.kind === 'internal') {
     const file = o.file || 'Program.cs';
@@ -432,20 +432,20 @@ function modeBtn() { return `<button class="tb-btn" data-act="mode" title="${S.m
 function langSeg() { return `<div class="seg" role="group" aria-label="language"><button class="${S.lang === 'pl' ? 'on' : ''}" data-act="lang" data-a="pl">PL</button><button class="${S.lang === 'en' ? 'on' : ''}" data-act="lang" data-a="en">EN</button></div>`; }
 function frame(inner) {
   const C = course();
-  const proj = V.view === 'lesson' ? chName(C[V.ci]) : 'KapiPasta';
+  const proj = V.view === 'lesson' ? chName(C[V.ci]) : 'CappyPasta';
   const ob = S.onboarded;
   const menu = (S.ide === 'vs' ? tr('vsMenu') : tr('vscMenu')).map(m => `<span>${m}</span>`).join('');
   const navBtns = ob ? `<button class="tb-btn ${V.view === 'sandbox' ? 'on' : ''}" data-act="go" data-a="sandbox" title="${tr('sandbox')}">🏖️</button><button class="tb-btn ${V.view === 'profile' ? 'on' : ''}" data-act="go" data-a="profile" title="${tr('profile')}">🏅</button><button class="tb-btn" data-act="progress" title="${tr('progress')}">💾</button><button class="tb-btn ${V.view === 'teacher' ? 'on' : ''}" data-act="go" data-a="teacher" title="${tr('teacher')}">🧑‍🏫</button>` : '';
   const titlebar = `<header class="titlebar">
  <button class="tb-btn menu-btn" data-act="drawer" aria-label="menu">☰</button>
- <button class="tb-logo" data-act="go" data-a="welcome"><span class="lg">${logoSvg()}</span><span class="tb-name">KapiPasta - WPF</span></button>
+ <button class="tb-logo" data-act="go" data-a="welcome"><span class="lg">${logoSvg()}</span><span class="tb-name">CappyPasta - WPF</span></button>
  <nav class="menubar desk-only">${menu}</nav>
  ${S.ide === 'vs' ? `<span class="vs-search desk-only">🔍 ${S.lang === 'pl' ? 'Wyszukaj' : 'Search'} (Ctrl+Q)</span><span class="tb-proj desk-only">${esc(proj)}</span>` : `<span class="vsc-cmd desk-only">🔍 ${esc(proj)}</span>`}
  <span class="tb-sp"></span>
  ${langSeg()}${modeBtn()}
  ${ob ? `<button class="tb-btn" data-act="settings" title="${tr('settings')}">⚙️</button>` : ''}
 </header>`;
-  const vsTool = S.ide === 'vs' && ob ? `<div class="vstool"><span class="vt-g desk-only">◀ ▶</span><span class="vt-sep desk-only"></span><span class="vt-dd desk-only">Debug ▾</span><span class="vt-dd desk-only">Any CPU ▾</span><button class="vt-run" data-act="runcur">▶ KapiPasta</button><span class="vt-sep"></span>${navBtns}<span class="tb-sp"></span><button class="tb-btn" data-act="go" data-a="welcome" title="Home">🏠</button></div>` : '';
+  const vsTool = S.ide === 'vs' && ob ? `<div class="vstool"><span class="vt-g desk-only">◀ ▶</span><span class="vt-sep desk-only"></span><span class="vt-dd desk-only">Debug ▾</span><span class="vt-dd desk-only">Any CPU ▾</span><button class="vt-run" data-act="runcur">▶ CappyPasta</button><span class="vt-sep"></span>${navBtns}<span class="tb-sp"></span><button class="tb-btn" data-act="go" data-a="welcome" title="Home">🏠</button></div>` : '';
   const tree = ob ? `<aside class="project ${V.drawer ? 'show' : ''}" id="proj">${treeHtml()}</aside>` : '';
   const kapi = ob ? `<aside class="kapi-panel"><div class="pane-title"><span><i class="cpy"></i> Kapi Assistant</span></div><div class="kp-body" id="kp">${kapiInner()}</div></aside>` : '';
   const main = `<div class="main-col">${ob ? tabsHtml() : ''}<div class="editor-scroll">${inner}</div></div>`;
@@ -492,8 +492,8 @@ function treeHtml() {
   const C = course();
   const title = S.ide === 'vs' ? tr('solExp') : tr('explorer');
   let h = `<div class="pane-title"><span>${title}</span><span class="chip">${tr('st' + S.stage)}</span></div><ul class="tree">`;
-  if (S.ide === 'vs') h += `<li class="open"><div data-act="go" data-a="welcome"><span class="tw">▶</span><span class="sln">⧉</span> <span class="nm"><b>${S.lang === 'pl' ? 'Rozwiązanie' : 'Solution'} 'KapiPasta'</b> <span class="muted">(${C.length})</span></span></div><ul>`;
-  else h += `<li class="open"><div data-act="go" data-a="welcome"><span class="tw">▶</span><span class="nm"><b>KAPIPASTA</b></span></div><ul>`;
+  if (S.ide === 'vs') h += `<li class="open"><div data-act="go" data-a="welcome"><span class="tw">▶</span><span class="sln">⧉</span> <span class="nm"><b>${S.lang === 'pl' ? 'Rozwiązanie' : 'Solution'} 'CappyPasta'</b> <span class="muted">(${C.length})</span></span></div><ul>`;
+  else h += `<li class="open"><div data-act="go" data-a="welcome"><span class="tw">▶</span><span class="nm"><b>CAPPYPASTA</b></span></div><ul>`;
   C.forEach((ch, ci) => {
     const p = chapProg(ch), ul = unlocked(ci), open = V.open[ch.id];
     h += `<li class="${open ? 'open' : ''} ${ul ? '' : 'lock'}"><div data-act="${ul ? 'fold' : 'locked'}" data-a="${ch.id}"><span class="tw">▶</span>${ul ? ch.icon[S.theme] : '🔒'} <span class="nm">${String(ci + 1).padStart(2, '0')}_${esc(chName(ch))}</span>${chapStars(ch) ? chapGradeHtml(ch) : `<span class="pct">${Math.round(p.p * 100)}%</span>`}</div>`;
@@ -558,7 +558,7 @@ ${next ? `<div class="row-btns"><button class="btn pri" data-act="lesson" data-a
  <button class="qk" data-act="go" data-a="teacher"><span class="e">🧑‍🏫</span><span><b>${tr('teacher')}</b><small>${tr('teacherD')}</small></span></button>
 </div>
 <div><h2>📁 ${W().ch}</h2><div class="projlist">${C.map((ch, ci) => { const p = chapProg(ch), ul = unlocked(ci);
-  return `<button class="proj ${ul ? '' : 'lk'}" data-act="${ul ? 'opench' : 'locked'}" data-a="${ci}"><span class="pi" style="background:${cols[ci % cols.length]}">${ul ? ch.icon[S.theme] : '🔒'}</span><span style="flex:1;min-width:0"><span class="pn">${W().ch} ${ci + 1}: ${esc(chName(ch))}</span><br><span class="pp">${S.ide === 'vs' ? '' : '~/KapiPasta/'}${projName(ci, ch)}${S.ide === 'vs' ? '.csproj' : ''} · ${esc(ch.topic)}</span></span><span class="pb"><span class="pbar"><i style="width:${Math.round(p.p * 100)}%"></i></span><small class="muted">${p.d}/${p.n}</small>${chapGradeHtml(ch, true)}</span></button>`; }).join('')}</div></div></div>`;
+  return `<button class="proj ${ul ? '' : 'lk'}" data-act="${ul ? 'opench' : 'locked'}" data-a="${ci}"><span class="pi" style="background:${cols[ci % cols.length]}">${ul ? ch.icon[S.theme] : '🔒'}</span><span style="flex:1;min-width:0"><span class="pn">${W().ch} ${ci + 1}: ${esc(chName(ch))}</span><br><span class="pp">${S.ide === 'vs' ? '' : '~/CappyPasta/'}${projName(ci, ch)}${S.ide === 'vs' ? '.csproj' : ''} · ${esc(ch.topic)}</span></span><span class="pb"><span class="pbar"><i style="width:${Math.round(p.p * 100)}%"></i></span><small class="muted">${p.d}/${p.n}</small>${chapGradeHtml(ch, true)}</span></button>`; }).join('')}</div></div></div>`;
 }
 
 /* ===== lesson ===== */
@@ -683,7 +683,7 @@ function finishLesson() {
 const SB_XAML = `<Window x:Class="KapiPasta.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="KapiPasta" Height="260" Width="420">
+        Title="CappyPasta" Height="260" Width="420">
     <StackPanel Margin="15">
         <Image Source="kapi.png" Height="90"/>
         <TextBlock x:Name="napis" Text="Cześć, jestem Kapi!" FontSize="18" HorizontalAlignment="Center"/>
@@ -983,7 +983,7 @@ const STUDIO_KEY = 'wpf-designer-project';
 let STUDIO_TASK = null; // id of the code task the designer was opened from
 function openStudio(files, from) {
   files = files || { 'MainWindow.xaml': SB_XAML, 'MainWindow.xaml.cs': SB_CS };
-  const proj = { v: 2, name: 'KapiPasta', win: { id: 'win', t: 'Window', p: { Title: 'MainWindow' }, ev: {}, w: 800, h: 450 },
+  const proj = { v: 2, name: 'CappyPasta', win: { id: 'win', t: 'Window', p: { Title: 'MainWindow' }, ev: {}, w: 800, h: 450 },
     root: { id: 'root', t: 'Grid', name: null, p: {}, ev: {}, ch: [], m: [0, 0, 0, 0], w: null, h: null },
     code: files['MainWindow.xaml.cs'] || SB_CS, files: [], pkgs: [], refs: [], assets: {}, xamlText: files['MainWindow.xaml'] || SB_XAML };
   try { localStorage.setItem(STUDIO_KEY, JSON.stringify(proj)); localStorage.setItem('wpf-lang', S.lang); localStorage.setItem('wpf-theme', S.mode); } catch (e) { }
@@ -1051,7 +1051,7 @@ async function saveFile(filename, data, mime = 'text/plain') {
 function fileName() { return `kapipasta-wpf-${(S.name || 'uczen').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w-]+/g, '_')}${S.cls ? '-' + S.cls.replace(/[^\w-]+/g, '') : ''}-${todayStr()}.txt`; }
 async function progressModal() {
   const code = await encodeProgress(payload());
-  const fileTxt = `# KapiPasta - WPF – ${S.lang === 'en' ? 'student progress (encoded file, do not edit)' : 'postęp ucznia (plik zakodowany, nie edytuj)'}\n# ${S.name}${S.cls ? ' / ' + S.cls : ''} · ${new Date().toLocaleString()}\n${code.match(/.{1,76}/g).join('\n')}\n`;
+  const fileTxt = `# CappyPasta - WPF – ${S.lang === 'en' ? 'student progress (encoded file, do not edit)' : 'postęp ucznia (plik zakodowany, nie edytuj)'}\n# ${S.name}${S.cls ? ' / ' + S.cls : ''} · ${new Date().toLocaleString()}\n${code.match(/.{1,76}/g).join('\n')}\n`;
   window._PF = fileTxt;
   modal(`<div class="mh">💾 ${tr('progress')}<button class="btn sm ghost" data-act="close">✕</button></div><div class="mb">
 <h3>📤 ${tr('expTitle')}</h3><p class="muted">${tr('expDesc')}</p><p class="muted" style="font-size:12px">ℹ️ ${tr('awayInfo')}</p>

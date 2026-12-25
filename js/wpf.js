@@ -1,6 +1,6 @@
-/* ===== KapiWPF: symulator WPF/XAML w przeglądarce =====
+/* ===== CappyWPF: symulator WPF/XAML w przeglądarce =====
    Parsuje XAML, buduje drzewo kontrolek, renderuje je jako HTML/SVG/canvas i łączy z code-behind w C#
-   (uruchamianym przez KapiSharp). Działa też bez DOM (tryb „headless” do sprawdzania zadań). */
+   (uruchamianym przez CappySharp). Działa też bez DOM (tryb „headless” do sprawdzania zadań). */
 (function (G) {
 'use strict';
 const CS = G.CS;

@@ -1,5 +1,5 @@
 // Rozdziały 13–15: aplikacje okienkowe WPF (XAML + C#)
-// Przykłady i zadania WPF uruchamia symulator KapiWPF (js/wpf.js).
+// Przykłady i zadania WPF uruchamia symulator CappyWPF (js/wpf.js).
 
 const XH = c`xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"`;
@@ -439,7 +439,7 @@ CH.push({
 <li><code>StringFormat=F0</code> – formatowanie (np. bez miejsc po przecinku),</li>
 <li><code>Mode</code> – kierunek: <code>OneWay</code> (źródło → cel), <code>TwoWay</code> (w obie strony; domyślny dla TextBox.Text), <code>OneTime</code>.</li></ul>
 <p>Można też wiązać z <b>obiektem C#</b>: w kodzie ustawiamy <code>DataContext = mojObiekt;</code>, a w XAML piszemy <code>{Binding Imie}</code> – to odczyta właściwość <code>Imie</code> tego obiektu.</p>`,
-  more: `<p>W prawdziwym WPF, aby widok sam odświeżał się po zmianie właściwości obiektu w kodzie, klasa musi implementować interfejs <code>INotifyPropertyChanged</code> i wywoływać zdarzenie <code>PropertyChanged</code>. Symulator KapiPasta odświeża wiązania automatycznie po każdym zdarzeniu, ale w Visual Studio pamiętaj o tym interfejsie (albo użyj gotowego MVVM Toolkit).</p>`,
+  more: `<p>W prawdziwym WPF, aby widok sam odświeżał się po zmianie właściwości obiektu w kodzie, klasa musi implementować interfejs <code>INotifyPropertyChanged</code> i wywoływać zdarzenie <code>PropertyChanged</code>. Symulator CappyPasta odświeża wiązania automatycznie po każdym zdarzeniu, ale w Visual Studio pamiętaj o tym interfejsie (albo użyj gotowego MVVM Toolkit).</p>`,
   ex: [
    { wpf: { 'MainWindow.xaml': c`<Window x:Class="KapiPasta.MainWindow"
         ` + XH + c`
@@ -716,7 +716,7 @@ public class CelsjuszNaFahrenheit : System.Windows.Data.IValueConverter
 <ul><li><code>MessageBox.Show("tekst", "tytuł", MessageBoxButton.YesNo, MessageBoxImage.Question)</code> zwraca <code>MessageBoxResult</code> (np. <code>Yes</code>/<code>No</code>),</li>
 <li>własne okno: klasa dziedzicząca po <code>Window</code> z własnym plikiem XAML. <code>okno.ShowDialog()</code> otwiera je jako <b>modalne</b> (czeka na zamknięcie i zwraca <code>DialogResult</code>), a <code>okno.Show()</code> – jako <b>niemodalne</b>,</li>
 <li>w oknie dialogowym ustawienie <code>DialogResult = true;</code> zamyka je z wynikiem „OK”.</li></ul>`,
-  more: `<p>W symulatorze KapiPasta, gdy w metodzie pojawi się <code>MessageBox</code> z przyciskami Tak/Nie albo <code>ShowDialog()</code>, metoda obsługi jest po wybraniu odpowiedzi wykonywana ponownie z zapamiętanym wynikiem. Dlatego <b>przed</b> takim wywołaniem nie zmieniaj stanu programu (najpierw zapytaj, potem działaj) – to zresztą dobra praktyka także w prawdziwym WPF.</p>`,
+  more: `<p>W symulatorze CappyPasta, gdy w metodzie pojawi się <code>MessageBox</code> z przyciskami Tak/Nie albo <code>ShowDialog()</code>, metoda obsługi jest po wybraniu odpowiedzi wykonywana ponownie z zapamiętanym wynikiem. Dlatego <b>przed</b> takim wywołaniem nie zmieniaj stanu programu (najpierw zapytaj, potem działaj) – to zresztą dobra praktyka także w prawdziwym WPF.</p>`,
   ex: [
    { wpf: { 'MainWindow.xaml': c`<Window x:Class="KapiPasta.MainWindow"
         ` + XH + c`

@@ -16,7 +16,7 @@ Object.assign(TR.les, {
 <li><code>StringFormat=F0</code> – formatting (e.g. no decimal places),</li>
 <li><code>Mode</code> – the direction: <code>OneWay</code> (source → target), <code>TwoWay</code> (both ways; the default for TextBox.Text), <code>OneTime</code>.</li></ul>
 <p>You can also bind to a <b>C# object</b>: in code set <code>DataContext = myObject;</code>, and in XAML write <code>{Binding Name}</code> – that reads the <code>Name</code> property of that object.</p>`,
-  more: `<p>In real WPF, for the view to refresh by itself after an object property changes in code, the class must implement the <code>INotifyPropertyChanged</code> interface and raise the <code>PropertyChanged</code> event. The KapiPasta simulator refreshes bindings automatically after every event, but in Visual Studio remember that interface (or use the MVVM Toolkit).</p>`,
+  more: `<p>In real WPF, for the view to refresh by itself after an object property changes in code, the class must implement the <code>INotifyPropertyChanged</code> interface and raise the <code>PropertyChanged</code> event. The CappyPasta simulator refreshes bindings automatically after every event, but in Visual Studio remember that interface (or use the MVVM Toolkit).</p>`,
   ex: [
    { wpf: { 'MainWindow.xaml': WIN('Binding at Kapi’s', 270, 400, `    <StackPanel Margin="15">
         <TextBlock Text="How many oranges?"/>
@@ -237,7 +237,7 @@ public class CelsiusToFahrenheit : System.Windows.Data.IValueConverter
 <ul><li><code>MessageBox.Show("text", "title", MessageBoxButton.YesNo, MessageBoxImage.Question)</code> returns a <code>MessageBoxResult</code> (e.g. <code>Yes</code>/<code>No</code>),</li>
 <li>a custom window: a class inheriting from <code>Window</code> with its own XAML file. <code>window.ShowDialog()</code> opens it as <b>modal</b> (waits for it to close and returns <code>DialogResult</code>), and <code>window.Show()</code> – as <b>modeless</b>,</li>
 <li>in a dialog window, setting <code>DialogResult = true;</code> closes it with the “OK” result.</li></ul>`,
-  more: `<p>In the KapiPasta simulator, when a <code>MessageBox</code> with Yes/No buttons or <code>ShowDialog()</code> appears in a method, the event handler is run again with the remembered answer once you choose it. So do <b>not</b> change the program state before such a call (ask first, then act) – which is good practice in real WPF too.</p>`,
+  more: `<p>In the CappyPasta simulator, when a <code>MessageBox</code> with Yes/No buttons or <code>ShowDialog()</code> appears in a method, the event handler is run again with the remembered answer once you choose it. So do <b>not</b> change the program state before such a call (ask first, then act) – which is good practice in real WPF too.</p>`,
   ex: [
    { wpf: { 'MainWindow.xaml': WIN("Site log", 300, 420, `    <DockPanel>
         <Menu DockPanel.Dock="Top">

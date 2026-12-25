@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-/* Build & verify KapiPasta - WPF course content.
+/* Build & verify CappyPasta - WPF course content.
    Reads content/pl/*.js (full Polish course) and content/en/*.js (English overrides keyed by lesson id),
-   RUNS every example, quiz, fill-in, bug and solution with the same interpreter the browser uses (KapiSharp / KapiWPF),
+   RUNS every example, quiz, fill-in, bug and solution with the same interpreter the browser uses (CappySharp / CappyWPF),
    and writes js/data/course.js.
    Usage:  node tools/build.js          # verify + build
            node tools/build.js --check  # verify only (exit 1 on problems)                                   */
@@ -29,7 +29,7 @@ const noLine = s => String(s)
   .replace(/\s*\(?(?:linia|line) \d+\)?/gi, '')
   .replace(/\s*[Pp]osition \d+\.?/g, '');
 function fmtErr(r, file = 'Program.cs') {
-  if (r.kind === 'internal' || /KapiSharp internal error|\/home\/|\.js:\d+/.test(String(r.err || ''))) P('interpreter', 'internal error leaked into course data: ' + String(r.err).slice(0, 160));
+  if (r.kind === 'internal' || /CappySharp internal error|\/home\/|\.js:\d+/.test(String(r.err || ''))) P('interpreter', 'internal error leaked into course data: ' + String(r.err).slice(0, 160));
   if (r.kind === 'compile') return `${file}(${r.line},${r.col}): error ${r.etype}: ${r.msg}`;
   if (r.kind === 'runtime') return `${r.err}${r.line ? `\n   at Program.Main() in ${file}:line ${r.line}` : ''}`;
   if (r.kind === 'timeout') return 'Timeout';

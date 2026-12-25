@@ -563,7 +563,7 @@ textarea.w-input{resize:none}
 .skills td.wrap{white-space:normal;min-width:260px}
 .cin{color:#e5c07b}.term .cin{color:var(--warn)}
 
-/* ===== KapiPasta - WPF additions ===== */
+/* ===== CappyPasta - WPF additions ===== */
 details.xctx{margin:6px 0 4px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
 details.xctx>summary{cursor:pointer;padding:6px 10px;font-size:13px;display:flex;gap:6px;align-items:center}
 details.xctx>.code{margin:0;border:0;border-top:1px solid var(--line);border-radius:0 0 8px 8px}

@@ -1,6 +1,6 @@
 const UI = {
 pl: {
-  app: 'KapiPasta - WPF', tagline: 'Buduj okienkowe aplikacje WPF z kapibarą Kapi',
+  app: 'CappyPasta - WPF', tagline: 'Buduj okienkowe aplikacje WPF z kapibarą Kapi',
   hello: 'Cześć, {name}!', yourName: 'Jak masz na imię?', namePh: 'np. Ola', classPh: 'np. 2TI (opcjonalnie)', yourClass: 'Klasa',
   intro: 'Jestem Kapi <i class=cpy></i> i razem zbudujemy prawdziwe aplikacje okienkowe – od pierwszego okna z przyciskiem, przez C# w code-behind, aż po wiązanie danych, style, animacje i 3D. Każdy przykład to działające okno WPF. Zdobywaj XP, odznaki i poziomy!',
   chooseStage: 'Wybierz etap nauki', chooseTheme: 'Wybierz klimat przygody', chooseIde: 'Wybierz wygląd IDE', start: 'Zaczynamy! 🚀', teacherLink: '🧑‍🏫 Jestem nauczycielem',
@@ -16,7 +16,7 @@ pl: {
   why: 'Dlaczego?', showAns: 'Pokaż odpowiedź', showSol: 'Pokaż rozwiązanie', hint: '💡 Podpowiedź', solution: 'Rozwiązanie', fixIs: 'Poprawka:',
   compTalks: '🛠️ Kompilator C# zgłasza błąd:', exTalks: '💥 Program zatrzymał się z wyjątkiem:', xamlTalks: '🪟 Projektant XAML zgłasza błąd:', hangTalks: '⏱ Okno przestało odpowiadać:', logicBug: '😕 Program kompiluje się i działa, ale robi coś innego, niż powinien.', prints: 'Wypisuje:', shows: 'Okno pokazuje:', logicBugW: '😕 Okno uruchamia się bez błędów, ale pokazuje zły wynik.', xamlCtx: 'wygląd okna (kliknij, żeby rozwinąć)', clickLine: 'Kliknij linię z błędem 👇',
   run: '▶ Uruchom', reset: '↺ Od nowa', stdin: 'Dane wejściowe (każda linia = jedno Console.ReadLine())', stdinPh: 'np.\n5\n7', outTitle: 'Konsola', running: 'Kompiluję i uruchamiam…',
-  rtReady: '.NET 8 · WPF', rtNote: 'KapiWPF – symulator okien WPF (XAML + C#) w przeglądarce', selfCheck: 'Mam podobnie ✔',
+  rtReady: '.NET 8 · WPF', rtNote: 'CappyWPF – symulator okien WPF (XAML + C#) w przeglądarce', selfCheck: 'Mam podobnie ✔',
   test: 'Test {i}', testOk: 'zaliczony', input: 'Wejście', expected: 'Oczekiwano', got: 'Otrzymano', allOk: 'Wszystkie testy zaliczone!', noOut: '(brak wyniku)', checkFail: 'Sprawdzenie nie przeszło:',
   lineN: 'Linia {n}', timeout: 'Program działa za długo – może pętla nieskończona?', buildOk: 'Kompilacja zakończona: 0 błędów', buildFail: 'Kompilacja NIEUDANA',
   errList: 'Lista błędów', errCode: 'Kod', errDesc: 'Opis', errFile: 'Plik', errLine: 'Wiersz',
@@ -62,7 +62,7 @@ pl: {
   hint_MC3074: 'Nieznany znacznik XAML – literówka w nazwie kontrolki?', hint_MC3072: 'Kontrolka nie ma takiej właściwości – sprawdź pisownię.', hint_XML: 'XAML to XML: każdy znacznik musi być zamknięty (<code>/&gt;</code> albo <code>&lt;/Nazwa&gt;</code>).',
 },
 en: {
-  app: 'KapiPasta - WPF', tagline: 'Build WPF desktop apps with Kapi the capybara',
+  app: 'CappyPasta - WPF', tagline: 'Build WPF desktop apps with Kapi the capybara',
   hello: 'Hi, {name}!', yourName: "What's your name?", namePh: 'e.g. Alex', classPh: 'e.g. 10B (optional)', yourClass: 'Class',
   intro: "I'm Kapi <i class=cpy></i> and together we'll build real desktop apps – from your first window with a button, through C# in the code-behind, to data binding, styles, animations and 3D. Every example is a working WPF window. Earn XP, badges and levels!",
   chooseStage: 'Choose your stage', chooseTheme: 'Choose your adventure', chooseIde: 'Choose your IDE look', start: "Let's go! 🚀", teacherLink: "🧑‍🏫 I'm a teacher",
@@ -78,7 +78,7 @@ en: {
   why: 'Why?', showAns: 'Show answer', showSol: 'Show solution', hint: '💡 Hint', solution: 'Solution', fixIs: 'Fix:',
   compTalks: '🛠️ The C# compiler reports an error:', exTalks: '💥 The program stopped with an exception:', xamlTalks: '🪟 The XAML designer reports an error:', hangTalks: '⏱ The window stopped responding:', logicBug: "😕 The program compiles and runs, but it does something different than it should.", shows: 'The window shows:', logicBugW: '😕 The window starts without errors, but shows a wrong result.', xamlCtx: 'the window layout (click to expand)', prints: 'It prints:', clickLine: 'Click the buggy line 👇',
   run: '▶ Run', reset: '↺ Reset', stdin: 'Input data (each line = one Console.ReadLine())', stdinPh: 'e.g.\n5\n7', outTitle: 'Console', running: 'Building and running…',
-  rtReady: '.NET 8 · WPF', rtNote: 'KapiWPF – a WPF window simulator (XAML + C#) in your browser', selfCheck: 'Mine is similar ✔',
+  rtReady: '.NET 8 · WPF', rtNote: 'CappyWPF – a WPF window simulator (XAML + C#) in your browser', selfCheck: 'Mine is similar ✔',
   test: 'Test {i}', testOk: 'passed', input: 'Input', expected: 'Expected', got: 'Got', allOk: 'All tests passed!', noOut: '(no output)', checkFail: 'Check failed:',
   lineN: 'Line {n}', timeout: 'The program runs too long – maybe an infinite loop?', buildOk: 'Build succeeded: 0 errors', buildFail: 'Build FAILED',
   errList: 'Error List', errCode: 'Code', errDesc: 'Description', errFile: 'File', errLine: 'Line',

@@ -1,4 +1,4 @@
-/* ===== KapiWPF: renderowanie okien (DOM) ===== */
+/* ===== CappyWPF: renderowanie okien (DOM) ===== */
 (function (G) {
 'use strict';
 const WPF = G.WPF, CS = G.CS;

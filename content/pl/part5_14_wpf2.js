@@ -142,7 +142,7 @@ Console.WriteLine(n + text);`, ['2412', '36', '24', '1224'], 'int.Parse zamienia
         }
     }`) },
     "const col = () => { const f = ui.el('box').p.Fill; return f ? String(f.color).toLowerCase() : ''; }; if (col() !== 'red') return '«Dla oceny 1 ma być czerwony|For grade 1 it should be red»'; ui.slide('grade', 4); if (col() !== 'orange') return '«Dla oceny 4 ma być pomarańczowy|For grade 4 it should be orange»'; ui.slide('grade', 6); if (col() !== 'green') return '«Dla oceny 6 ma być zielony|For grade 6 it should be green»'; return '';",
-    'Klasa konwertera w namespace KapiPasta, zasób <local:GradeToColor x:Key="g2c"/> i Fill="{Binding ..., Converter={StaticResource g2c}}".', 'A converter class in the KapiPasta namespace, a resource <local:GradeToColor x:Key="g2c"/> and Fill="{Binding ..., Converter={StaticResource g2c}}".'),
+    'Klasa konwertera w namespace KapiPasta, zasób <local:GradeToColor x:Key="g2c"/> i Fill="{Binding ..., Converter={StaticResource g2c}}".', 'A converter class in the CappyPasta namespace, a resource <local:GradeToColor x:Key="g2c"/> and Fill="{Binding ..., Converter={StaticResource g2c}}".'),
 ]);
 
 X('style', [

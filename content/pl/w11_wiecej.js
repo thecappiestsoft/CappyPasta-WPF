@@ -1,5 +1,5 @@
 // Więcej zadań na poziomach Odkrywca (1) i Praktyk (2) w działach 1 i 3–9 – tak, aby każdy dział miał ok. 15 + 15 zadań
-// (jak działy WPF i KapiPasta - C#). Dopisywane funkcją MORE() na końcu lekcji – ID wcześniejszych zadań się nie zmieniają.
+// (jak działy WPF i CappyPasta - C#). Dopisywane funkcją MORE() na końcu lekcji – ID wcześniejszych zadań się nie zmieniają.
 
 Object.assign(DICT, { parasol: 'umbrella', okulary: 'sunglasses', parasolokulary: 'umbrellasunglasses', Podwoj: 'Twice', Plus1: 'Plus1', Zmien: 'Change', Rok: 'Year', Przelicznik: 'Converter', NaKg: 'ToKg', Parzysta: 'IsEven', Odliczaj: 'CountDown', deszcz: 'rain', bilet: 'ticket', Jedz: 'Eat', Plyn: 'Swim' });
 PH([['"wchodzi"', '"enters"'], ['"praca"', '"work"'], ['"ups"', '"oops"'], ['"So"', '"Sa"'], ['"Pn"', '"Mo"'], ['"Nd"', '"Su"']]);

@@ -1,0 +1,15 @@
+{
+  "modul": "CappyCode",
+  "wersja": "1.0.0",
+  "katalog": "js",
+  "czesci": [
+    "cs"
+  ],
+  "pliki": {
+    "cs/lexer.js": "acbf67b6a92b973fa917cad44d7545003f9942fe801f274ac2123157601c3d04",
+    "cs/parser.js": "b70a225d02ddfb00475e226788fc7653cfd02d01b8fc626d43d8eb6ef77cd296",
+    "cs/runtime.js": "4d96a8646862964ebab1e1a09c4cc582db7269eabbbd250c48add1fff8689f2f",
+    "cs/builtins.js": "413accc457d5af5de09e347f984169689fffcaa05d43d7f7f1b08100710a1db3",
+    "cs/check.js": "755ccf4f1987af0b02519d16cb5645398a1d6d89a24eee7240dd1766762f8ea6"
+  }
+}

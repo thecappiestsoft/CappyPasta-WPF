@@ -23,19 +23,19 @@ CHB({
       theory: [`<p>Aplikacje WPF piszemy w <b>Visual Studio</b> (Windows) – to <b>IDE</b>, czyli zintegrowane środowisko: edytor kodu, projektant okien, kompilator i debuger w jednym programie. Wersja <b>Community</b> jest bezpłatna dla uczniów.</p>
 <ol><li>Pobierz instalator ze strony <code>visualstudio.microsoft.com</code> i uruchom go.</li>
 <li>W oknie <i>Obciążenia</i> zaznacz <b>Programowanie aplikacji klasycznych platformy .NET</b> (<i>.NET desktop development</i>) – to w nim jest WPF.</li>
-<li>Po instalacji: <b>Utwórz nowy projekt → Aplikacja WPF</b> (C#), nazwa np. <code>KapiPasta</code>, platforma <b>.NET 8</b> lub nowsza.</li>
+<li>Po instalacji: <b>Utwórz nowy projekt → Aplikacja WPF</b> (C#), nazwa np. <code>CappyPasta</code>, platforma <b>.NET 8</b> lub nowsza.</li>
 <li>Naciśnij <b>F5</b> – program kompiluje się i otwiera puste okno. Gratulacje, to Twoja pierwsza aplikacja okienkowa! 🎉</li></ol>
 <p>Można też użyć <b>Visual Studio Code</b> z rozszerzeniem <i>C# Dev Kit</i>: projekt tworzy polecenie <code>dotnet new wpf</code>, a uruchamia <code>dotnet run</code>. VS Code nie ma jednak graficznego projektanta okien – XAML piszemy ręcznie.</p>
 <p><b>Hello World</b> w WPF to okno z napisem. Napis to kontrolka <code>TextBlock</code> w pliku <code>MainWindow.xaml</code>. Gdy dodamy przycisk z atrybutem <code>Click="Przycisk_Click"</code>, Visual Studio utworzy w pliku <code>MainWindow.xaml.cs</code> metodę, która wykona się po kliknięciu.</p>
-<p>W tej aplikacji każdy przykład możesz od razu uruchomić przyciskiem <b>▶ Uruchom</b> – zadziała prawdziwe okienko (symulator KapiWPF), tak jak po F5 w Visual Studio.</p>`,
+<p>W tej aplikacji każdy przykład możesz od razu uruchomić przyciskiem <b>▶ Uruchom</b> – zadziała prawdziwe okienko (symulator CappyWPF), tak jak po F5 w Visual Studio.</p>`,
       `<p>We write WPF apps in <b>Visual Studio</b> (Windows) – an <b>IDE</b>, an integrated development environment: code editor, window designer, compiler and debugger in one program. The <b>Community</b> edition is free for students.</p>
 <ol><li>Download the installer from <code>visualstudio.microsoft.com</code> and run it.</li>
 <li>In <i>Workloads</i> tick <b>.NET desktop development</b> – WPF is part of it.</li>
-<li>After installing: <b>Create a new project → WPF Application</b> (C#), name e.g. <code>KapiPasta</code>, framework <b>.NET 8</b> or newer.</li>
+<li>After installing: <b>Create a new project → WPF Application</b> (C#), name e.g. <code>CappyPasta</code>, framework <b>.NET 8</b> or newer.</li>
 <li>Press <b>F5</b> – the program builds and opens an empty window. Congratulations, that's your first desktop app! 🎉</li></ol>
 <p>You can also use <b>Visual Studio Code</b> with the <i>C# Dev Kit</i> extension: <code>dotnet new wpf</code> creates the project and <code>dotnet run</code> starts it. VS Code has no visual window designer, though – you write XAML by hand.</p>
 <p><b>Hello World</b> in WPF is a window with text. The text is a <code>TextBlock</code> control in <code>MainWindow.xaml</code>. When we add a button with <code>Click="Button_Click"</code>, Visual Studio creates a method in <code>MainWindow.xaml.cs</code> that runs after a click.</p>
-<p>In this app you can run every example with <b>▶ Run</b> – a real little window opens (the KapiWPF simulator), just like after F5 in Visual Studio.</p>`],
+<p>In this app you can run every example with <b>▶ Run</b> – a real little window opens (the CappyWPF simulator), just like after F5 in Visual Studio.</p>`],
       more: [`<p><b>F5</b> uruchamia program z <b>debugerem</b> (działają punkty przerwania – F9, krokowanie – F10/F11), <b>Ctrl+F5</b> – bez debugera (szybciej). <b>Ctrl+Shift+B</b> tylko kompiluje. Okno <b>Lista błędów</b> pokazuje błędy z kodem (np. <code>CS1002</code>) i numerem wiersza – dwuklik przenosi do miejsca błędu.</p>
 <p><b>RAD</b> (Rapid Application Development) to szybkie budowanie aplikacji z gotowych klocków: przeciągasz kontrolki z <b>Przybornika</b> na okno, ustawiasz je w oknie <b>Właściwości</b>, a dwuklik na przycisku tworzy metodę obsługi zdarzenia.</p>`,
       `<p><b>F5</b> starts the program with the <b>debugger</b> (breakpoints – F9 and stepping – F10/F11 work), <b>Ctrl+F5</b> – without the debugger (faster). <b>Ctrl+Shift+B</b> only builds. The <b>Error List</b> window shows errors with a code (e.g. <code>CS1002</code>) and a line number – double-click jumps to the error.</p>

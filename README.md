@@ -1,10 +1,10 @@
-# KapiPasta - WPF 🦫🪟
+# CappyPasta - WPF 🦫🪟
 
-🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [KapiPasta – WPF na CappySoft.pl](https://cappysoft.pl/2026/11/29/kapipasta-wpf/)
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappyPasta – WPF na CappySoft.pl](https://cappysoft.pl/2026/11/29/kapipasta-wpf/)
 
-Aplikacja do nauki **aplikacji okienkowych WPF i C#** z grywalizacją i kapibarą Kapi. Bliźniacza część serii po **KapiPasta - C#** – ta sama kapibara, system XP, odznak, etapów nauki i panelu nauczyciela, ale **wszystkie przykłady i zadania to okna WPF (XAML + code-behind)**, bez aplikacji konsolowych.
+Aplikacja do nauki **aplikacji okienkowych WPF i C#** z grywalizacją i kapibarą Kapi. Bliźniacza część serii po **CappyPasta - C#** – ta sama kapibara, system XP, odznak, etapów nauki i panelu nauczyciela, ale **wszystkie przykłady i zadania to okna WPF (XAML + code-behind)**, bez aplikacji konsolowych.
 
-Wygląda jak IDE – do wyboru **Visual Studio** albo **Visual Studio Code** (jasny/ciemny motyw przełączany samymi ikonami) – i ma 11 działów, 35 lekcji i 448 zadań (w każdym dziale ok. 15 zadań dla Odkrywcy, 15 dla Praktyka i 10+ dla Mistrza) (PL + EN, przełącznik PL | EN). Okna uruchamiają się naprawdę, w przeglądarce, w symulatorze **KapiWPF**, a projektant okien **CappyCoder WPF** (CappyCoder WPF) pozwala przeciągać kontrolki z przybornika.
+Wygląda jak IDE – do wyboru **Visual Studio** albo **Visual Studio Code** (jasny/ciemny motyw przełączany samymi ikonami) – i ma 11 działów, 35 lekcji i 448 zadań (w każdym dziale ok. 15 zadań dla Odkrywcy, 15 dla Praktyka i 10+ dla Mistrza) (PL + EN, przełącznik PL | EN). Okna uruchamiają się naprawdę, w przeglądarce, w symulatorze **CappyWPF**, a projektant okien **CappyCoder WPF** (CappyCoder WPF) pozwala przeciągać kontrolki z przybornika.
 
 To statyczna strona: bez serwera, bez bazy i bez kroku budowania w przeglądarce. Wystarczy GitHub Pages.
 
@@ -30,8 +30,8 @@ To statyczna strona: bez serwera, bez bazy i bez kroku budowania w przeglądarce
 ```
 index.html                  ← strona startowa (GitHub Pages)
 css/styles.css              ← wygląd IDE (.ide-vs/.ide-vscode × .light/.dark), klimaty, sceny, okna WPF
-js/cs/*.js                  ← KapiSharp: interpreter C# (lekser, parser, runtime, biblioteka, analiza)
-js/wpf.js, js/wpf-render.js ← KapiWPF: XAML, kontrolki, binding, style, zdarzenia, animacje, 3D, strony
+js/cs/*.js                  ← CappySharp: interpreter C# (lekser, parser, runtime, biblioteka, analiza)
+js/wpf.js, js/wpf-render.js ← CappyWPF: XAML, kontrolki, binding, style, zdarzenia, animacje, 3D, strony
 js/data/course.js           ← WYGENEROWANE przez tools/build.js – nie edytuj ręcznie
 js/i18n.js                  ← teksty PL/EN, klimaty (WORDS), odznaki
 js/scenes.js                ← kapibara w strojach klimatów + animowane sceny
@@ -42,7 +42,7 @@ content/pl/w00_helpers.js   ← pomocniki dwujęzycznej treści (CHB, EX, WO, WE
 content/pl/w01…w09_*.js     ← działy napisane od razu po polsku i angielsku
 content/pl/w10_trudne.js    ← dodatkowe zadania na poziomie Mistrz (dopisywane funkcją MORE)
 content/pl/w11_wiecej.js    ← dodatkowe zadania na poziomach Odkrywca i Praktyk (MORE)
-content/pl/part4_wpf.js, part5_13…15 ← działy WPF wspólne z KapiPasta - C# (EN w content/en/part4*.js)
+content/pl/part4_wpf.js, part5_13…15 ← działy WPF wspólne z CappyPasta - C# (EN w content/en/part4*.js)
 content/pl/z_order.js       ← kolejność działów i ich nazwy/ikony w trzech klimatach
 content/en/zz_themes.js     ← angielskie nazwy działów w klimatach
 tools/build.js              ← sprawdza CAŁĄ treść (uruchamia każde okno i rozwiązanie) i generuje course.js
@@ -88,9 +88,9 @@ Każda scena przyjmuje `cap` (podpis). Pozostałe pola zależą od typu – najl
 
 `content/en/*.js` wypełnia `TR.ch[idRozdziału]` i `TR.les[idLekcji]`. Wpisujesz tylko pola, które się zmieniają (`title`, `theory`, `q`, `why`, `code`, `opts`, `start`, `sol`, `tests`, `ui`…). Reszta (`a`, `line`, `l`, `t`…) jest brana z wersji polskiej. Tablice `ex` i `tasks` muszą mieć tę samą długość co w PL (puste `{}` = bez zmian), inaczej `build.js` zgłosi błąd. Wersja angielska jest weryfikowana tak samo jak polska.
 
-## Interpreter KapiSharp – zakres
+## Interpreter CappySharp – zakres
 
-Silniki pochodzą ze wspólnego modułu **KapiCode**; wersję i skróty plików zapisuje `kapicode.json`. Poprawki wprowadzaj w KapiCode, a tu podmień kopię: `node tools/podmien.js <folder tej aplikacji>` (uruchamiane w folderze KapiCode).
+Silniki pochodzą ze wspólnego modułu **CappyCode**; wersję i skróty plików zapisuje `cappycode.json`. Poprawki wprowadzaj w CappyCode, a tu podmień kopię: `node tools/podmien.js <folder tej aplikacji>` (uruchamiane w folderze CappyCode).
 
 Obsługuje podzbiór C# 12 potrzebny w kursie: top-level statements i klasyczny `Main`, typy proste (w tym `long`, `decimal`, `char`, `byte`, nullable), `var`, interpolację z formatami (`F2`, `N2`, `X2`, wyrównanie), wszystkie operatory, `if/switch` (także wyrażenia `switch` i wzorce), pętle, tablice (1D, 2D, poszarpane), metody (przeciążanie, `ref/out/params`, parametry domyślne, funkcje lokalne, lambdy), klasy, konstruktory, właściwości, `static`, dziedziczenie, `virtual/override/new`, `abstract`, interfejsy, `enum`, `struct`, wyjątki (własne też), `List/Dictionary/Queue/Stack/HashSet`, LINQ, `StringBuilder`, `File`, `StreamReader/Writer` (pliki wirtualne), `Random`, `DateTime`.
 
@@ -98,7 +98,7 @@ Błędy wyglądają jak w Visual Studio (`CS0103`, `CS0029`, `CS0266`, `CS1002`,
 
 To **nie** jest pełny kompilator .NET – programy spoza zakresu kursu mogą zgłosić „nieobsługiwaną konstrukcję”.
 
-## Symulator KapiWPF – zakres
+## Symulator CappyWPF – zakres
 
 XAML: `Window`, `Page`, `Frame`, panele (`Grid`, `StackPanel`, `WrapPanel`, `DockPanel`, `Canvas`, `Border`, `ScrollViewer`), kontrolki (`Button`, `TextBlock`, `Label`, `TextBox`, `PasswordBox`, `CheckBox`, `RadioButton`, `Slider`, `ProgressBar`, `ComboBox`, `ListBox`, `TabControl`, `Image`, `Menu`, `Expander`…), kształty i pędzle (gradienty), `Binding` (`ElementName`, `DataContext`, `StringFormat`, `Mode`, konwertery `IValueConverter`), style z wyzwalaczami, zasoby, `Storyboard` / `DoubleAnimation` / `ColorAnimation`, transformacje, `Viewport3D` (kamera, światła, siatki, obrót), `DispatcherTimer`, `MessageBox`, `ShowDialog()` / `Show()`, nawigacja stron.
 
@@ -139,7 +139,7 @@ Pełna ochrona wymaga serwera: odpowiedzi tylko na serwerze (sprawdzanie przez A
 ## Jeden plik
 
 ```bash
-node tools/build.js && node tools/bundle.js   # → dist/kapipasta-wpf.html
+node tools/build.js && node tools/bundle.js   # → dist/cappypasta-wpf.html
 ```
 
 ## Licencja

@@ -1,4 +1,4 @@
-// Loads the KapiSharp interpreter into Node (same files the browser uses).
+// Loads the CappySharp interpreter into Node (same files the browser uses).
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const dir = path.join(__dirname, '..', 'js', 'cs');
 for (const f of ['lexer.js', 'parser.js', 'runtime.js', 'builtins.js', 'check.js']) {

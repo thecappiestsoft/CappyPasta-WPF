@@ -1,4 +1,4 @@
-// ===== KapiPasta - WPF: dwujęzyczne pomocniki treści (PL + EN w jednym pliku) =====
+// ===== CappyPasta - WPF: dwujęzyczne pomocniki treści (PL + EN w jednym pliku) =====
 // Każdy rozdział i lekcję piszemy raz: teksty jako pary [pl, en], a kod C#/XAML tłumaczy na EN słownik DICT
 // (identyfikatory i słowa w napisach). tools/build.js uruchamia OBIE wersje, więc błąd w słowniku od razu wychodzi.
 // Wszystkie przykłady i zadania to aplikacje okienkowe WPF (XAML + code-behind) – bez aplikacji konsolowych.
