@@ -1,6 +1,6 @@
 # CappyPasta - WPF 🦫🪟
 
-🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappyPasta – WPF na CappySoft.pl](https://cappysoft.pl/2026/11/29/kapipasta-wpf/)
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappyPasta – WPF na CappySoft.pl](https://cappysoft.pl/2026/11/29/cappypasta-wpf/)
 
 Aplikacja do nauki **aplikacji okienkowych WPF i C#** z grywalizacją i kapibarą Kapi. Bliźniacza część serii po **CappyPasta - C#** – ta sama kapibara, system XP, odznak, etapów nauki i panelu nauczyciela, ale **wszystkie przykłady i zadania to okna WPF (XAML + code-behind)**, bez aplikacji konsolowych.
 
