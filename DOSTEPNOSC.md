@@ -22,15 +22,15 @@ Błędy WCAG w axe przed i po poprawkach: 1215 → 0. Liczone łącznie na wszys
 - [x] Słowa Kapi, wynik odpowiedzi i sprawdzania są ogłaszane (4.1.3)
 - [x] „Mniej ruchu” w Ustawieniach zatrzymuje animacje (2.2.2)
 - [x] Kroje pisma są w repozytorium (`fonts/`, licencja OFL), strona nie łączy się z Google Fonts
+- [x] Każda scenka w lekcjach ma opis słowami, ułożony z danych lekcji, po polsku i angielsku (1.1.1)
 
 ## Do zrobienia
 
 - [ ] Test z NVDA i ręczny test klawiaturą.
-- [ ] Opisy scenek i rysunków w lekcjach (1.1.1): trzeba je sprawdzić ręcznie, lekcja po lekcji.
 
 ## Znane ograniczenia
 
-- Kapi, animowane scenki i rysunki w lekcjach są dodatkiem do tekstu. Czytnik nie opisuje ich krok po kroku.
+- Rysunek Kapi jest ozdobą i czytnik go pomija.
 - Podpowiedzi klawiszy pod edytorem i kolorowanie składni nie są ogłaszane.
 
 ## Zgłaszanie problemów
