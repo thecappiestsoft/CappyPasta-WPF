@@ -142,6 +142,12 @@ Pełna ochrona wymaga serwera: odpowiedzi tylko na serwerze (sprawdzanie przez A
 node tools/build.js && node tools/bundle.js   # → dist/cappypasta-wpf.html
 ```
 
+## Program na Windows, macOS i Linux
+
+Gotowe wersje, które działają bez internetu i przeglądarki, są w [wydaniach](https://github.com/thecappiestsoft/CappyPasta-WPF/releases/latest). Nie mają płatnego podpisu, więc przy pierwszym uruchomieniu system pokaże ostrzeżenie.
+
+Buduje je GitHub Actions z folderu [`desktop/`](desktop): podnieś wersję w `desktop/package.json`, scal zmianę i dodaj tag z tym samym numerem, np. `v1.0.1`. Paczki trafią do szkicu wydania.
+
 ## Licencja
 
 © 2026 CappySoft.pl – wszelkie prawa zastrzeżone (zmień według potrzeb).
