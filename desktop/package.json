@@ -1,7 +1,7 @@
 {
   "name": "cappypasta-wpf",
   "productName": "CappyPasta-WPF",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Aplikacje okienkowe WPF i C# pod INF.04: 448 zadań, działające okna w przeglądarce i projektant z przybornikiem. Za darmo.",
   "main": "main.js",
